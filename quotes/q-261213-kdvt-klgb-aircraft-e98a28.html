@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ValleyJet - Phoenix to Long Beach, Aircraft Guide</title>
+<style>
+  :root{--navy:#0F1626;--orange:#FF533D;--ink:#0F1626;--muted:#3d4f6e;--soft:#aab4c8;--line:#e3e7ee;--panel:#f6f8fb;--bg:#f0f2f5;--card:#ffffff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+  b,strong{font-weight:bold}
+  .wrap{max-width:720px;margin:0 auto;padding:32px 0}
+  .sheet{background:var(--card);border-radius:8px;overflow:hidden}
+  .hero{background:var(--navy)}
+  .hero .stripe{height:5px;background:linear-gradient(90deg,#FF533D 0%,#ff7a5e 50%,#FF533D 100%)}
+  .hero .in{padding:36px 40px 40px}
+  .hero img{height:60px;width:auto;display:block;margin-bottom:28px;margin-left:-22px}
+  h1{margin:0 0 12px;font-size:32px;line-height:1.2;color:#fff;font-weight:bold}
+  .kicker{margin:0 0 20px;font-size:13px;font-weight:bold;color:var(--orange);letter-spacing:2px;text-transform:uppercase}
+  .hero p.lede{margin:0;font-size:16px;font-weight:300;color:var(--soft);line-height:1.6}
+  .bar{background:var(--orange);padding:14px 40px;color:#fff;font-size:14px;font-weight:bold}
+  .body{padding:40px 40px 8px}
+  p{font-size:16px;font-weight:300;line-height:1.6;margin:0 0 16px}
+  h2{font-size:20px;margin:36px 0 6px;font-weight:bold}
+  .sub{color:var(--muted);font-size:14px;font-weight:normal;margin:0 0 18px}
+  .eyebrow{font-size:14px;font-weight:bold;color:var(--orange);margin:0 0 6px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0}
+  .three div{background:var(--panel);border-radius:6px;padding:16px}
+  .three b{display:block;font-size:14px;margin-bottom:6px}
+  .three span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+  .chart{border:1px solid var(--line);border-radius:6px;padding:18px 18px 10px;margin:8px 0 0}
+  .row{display:grid;grid-template-columns:150px 1fr 52px;align-items:center;gap:10px;margin:0 0 10px;font-size:13px}
+  .row .nm{font-weight:bold}
+  .track{position:relative;height:16px;background:var(--panel);border-radius:3px}
+  .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#9aa8c0}
+  .fill.hi{background:var(--orange)}
+  .mark{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--navy)}
+  .row .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .legend{font-size:12px;color:var(--muted);margin:6px 0 4px}
+  .tbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 0}
+  .tbl th{text-align:left;font-size:12px;font-weight:bold;color:var(--muted);padding:8px;border-bottom:2px solid var(--navy);white-space:nowrap}
+  .tbl td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+  .tbl td:first-child{font-weight:bold}
+  .tbl .cls{font-weight:normal;color:var(--muted);font-size:12px;display:block}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .card{border:1px solid var(--line);border-radius:6px;padding:20px;margin:0 0 14px}
+  .photos{margin:-20px -20px 16px;display:grid;gap:2px;border-radius:6px 6px 0 0;overflow:hidden}
+  .photos.two{grid-template-columns:3fr 2fr}
+  .photos figure{margin:0;position:relative;background:var(--panel)}
+  .photos img{width:100%;height:260px;object-fit:cover;display:block}
+  .photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 6px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(15,22,38,.75))}
+  .card h3{margin:0;font-size:18px}
+  .card .meta{font-size:13px;color:var(--muted);margin:4px 0 12px}
+  .card .meta b{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .chip{font-size:12px;background:var(--panel);border-radius:999px;padding:5px 10px;color:var(--ink)}
+  .chip.go{background:#fff0ed;color:#b53523;font-weight:bold}
+  .card p{font-size:15px;font-weight:300;margin:0 0 10px}
+  .card p.eyebrow,.take p.eyebrow,p.eyebrow{font-size:14px;font-weight:bold}
+  .card .meta,.legend,.three span,.card .meta *,p.legend{font-weight:normal}
+  .tbl th,.tbl td{padding-left:6px;padding-right:6px}
+  .card a{color:var(--orange);font-size:13px;font-weight:bold;text-decoration:none}
+  .take{background:var(--navy);color:#fff;border-radius:6px;padding:24px;margin:28px 0 8px}
+  .take p{color:#dfe5ef;font-size:15px;font-weight:300;margin:0 0 10px}
+  .take p:last-child{margin:0}
+  .take b{color:#fff}
+  .note{font-size:13px;font-weight:normal;color:#555;line-height:1.6;margin:18px 0 0}
+  .cta{text-align:center;padding:32px 40px 8px}
+  .btn{display:inline-block;background:var(--orange);color:#fff;font-size:15px;font-weight:bold;text-decoration:none;padding:14px 30px;border-radius:4px}
+  .sign{padding:32px 40px 40px}
+  .sign p{font-size:15px;margin:0 0 2px}
+  .foot{background:var(--navy);padding:26px 40px;text-align:center}
+  .foot img{height:30px;width:auto;display:block;margin:0 auto 12px}
+  .foot p{margin:0;font-size:13px;font-weight:300;color:var(--soft);letter-spacing:1px}
+  @media (max-width:640px){
+    .wrap{padding:0}
+    .sheet{border-radius:0}
+    .hero .in,.body,.cta,.sign,.bar,.foot{padding-left:22px;padding-right:22px}
+    h1{font-size:26px}
+    .three{grid-template-columns:1fr}
+    .row{grid-template-columns:104px 1fr 44px;font-size:12px}
+    .photos img{height:190px}
+    .photos.two{grid-template-columns:1fr}
+    .photos.two figure+figure img{height:150px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="sheet">
+<div class="hero"><div class="stripe"></div><div class="in">
+  <a href="https://valleyjet.com" target="_blank"><img src="https://valleyjet.com/wp-content/uploads/2026/02/Wordmark-White-01.png" alt="ValleyJet"></a>
+  <h1>Your Aircraft, Side by Side</h1>
+  <p class="kicker">Phoenix to Long Beach &nbsp;|&nbsp; December 13 &nbsp;|&nbsp; 3 Passengers</p>
+  <p class="lede">A plain-English guide to the 16 aircraft on your quote: how much room you'll have, how each cabin feels, where the bags go, and how each one compares.</p>
+</div></div>
+<div class="bar">Same 16 aircraft and the same prices as your quote.</div>
+<div class="body">
+  <p>Hi Davian,</p>
+  <p>Great question, and you&#x27;re not alone. Most people don&#x27;t know these jets by name until they&#x27;ve flown a few. Here&#x27;s what actually separates them, so you can pick the one that feels right.</p>
+  <p>Every option flies the roughly 300 nautical miles nonstop, about an hour in the air for the jets and a little longer in the turboprops. Lavatory setups differ between these aircraft, so I&#x27;ve noted each one below.</p>
+  <h2>The three things that really differ</h2>
+  <div class="three">
+    <div><b>Cabin height</b><span>Whether it's a walk-around cabin or a seated cabin you settle into, like first class.</span></div>
+    <div><b>Cabin width</b><span>How much elbow and leg room there is between the facing seats.</span></div>
+    <div><b>Bag space</b><span>How much luggage fits, and whether you can reach your bags during the flight.</span></div>
+  </div>
+  <h2>How the cabins feel</h2>
+  <p class="sub">You&#x27;re in the air about an hour, and you&#x27;ll be seated for nearly all of it, just like a first-class seat. Height mostly matters for the walk to the lav.</p>
+  <div class="chart" role="img" aria-label="Cabin height: King Air 350 4&#x27;9&quot;; PC-12 4&#x27;10&quot;; Phenom 100 4&#x27;11&quot;; Mustang 4&#x27;6&quot;; Hawker 400XP 4&#x27;9&quot;; CJ2 4&#x27;9&quot;; Lear 31A 4&#x27;4&quot;; CJ3 4&#x27;9&quot;; CJ4 4&#x27;9&quot;; Lear 40XR 4&#x27;11&quot;; M2 4&#x27;9&quot;; Citation V 4&#x27;9&quot;; Lear 45 4&#x27;11&quot;; Hawker 900XP 5&#x27;9&quot;; Sovereign 5&#x27;8&quot;; Lear 60 5&#x27;8&quot;">
+    <div class="row"><span class="nm">King Air 350</span><span class="track"><span class="fill hi" style="width:67.9%"></span></span><span class="v">4'9"</span></div><div class="row"><span class="nm">PC-12</span><span class="track"><span class="fill hi" style="width:68.5%"></span></span><span class="v">4'10"</span></div><div class="row"><span class="nm">Phenom 100</span><span class="track"><span class="fill hi" style="width:70.2%"></span></span><span class="v">4'11"</span></div><div class="row"><span class="nm">Mustang</span><span class="track"><span class="fill hi" style="width:64.3%"></span></span><span class="v">4'6"</span></div><div class="row"><span class="nm">Hawker 400XP</span><span class="track"><span class="fill hi" style="width:67.9%"></span></span><span class="v">4'9"</span></div><div class="row"><span class="nm">CJ2</span><span class="track"><span class="fill hi" style="width:67.9%"></span></span><span class="v">4'9"</span></div><div class="row"><span class="nm">Lear 31A</span><span class="track"><span class="fill hi" style="width:62.5%"></span></span><span class="v">4'4"</span></div><div class="row"><span class="nm">CJ3</span><span class="track"><span class="fill hi" style="width:67.9%"></span></span><span class="v">4'9"</span></div><div class="row"><span class="nm">CJ4</span><span class="track"><span class="fill hi" style="width:67.9%"></span></span><span class="v">4'9"</span></div><div class="row"><span class="nm">Lear 40XR</span><span class="track"><span class="fill hi" style="width:70.2%"></span></span><span class="v">4'11"</span></div><div class="row"><span class="nm">M2</span><span class="track"><span class="fill hi" style="width:67.9%"></span></span><span class="v">4'9"</span></div><div class="row"><span class="nm">Citation V</span><span class="track"><span class="fill hi" style="width:67.9%"></span></span><span class="v">4'9"</span></div><div class="row"><span class="nm">Lear 45</span><span class="track"><span class="fill hi" style="width:70.2%"></span></span><span class="v">4'11"</span></div><div class="row"><span class="nm">Hawker 900XP</span><span class="track"><span class="fill hi" style="width:82.1%"></span></span><span class="v">5'9"</span></div><div class="row"><span class="nm">Sovereign</span><span class="track"><span class="fill hi" style="width:81.0%"></span></span><span class="v">5'8"</span></div><div class="row"><span class="nm">Lear 60</span><span class="track"><span class="fill hi" style="width:81.3%"></span></span><span class="v">5'8"</span></div>
+    <p class="legend">These are all seated cabins, built to settle into like a first-class seat. You&#x27;ll duck a little walking to the lav, which is normal for jets this size.</p>
+  </div>
+  <h2>At a glance</h2>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Aircraft</th><th>Cabin height</th><th>Width</th><th>Cabin length</th><th>Bags</th><th>Your price</th></tr></thead>
+    <tbody><tr><td>Beechcraft King Air 350<span class="cls">Turboprop</span></td><td>4'9"</td><td>4'6"</td><td>19'6"</td><td>71 cu ft, reachable in flight</td><td>$9,961</td></tr><tr><td>Pilatus PC-12<span class="cls">Turboprop</span></td><td>4'10"</td><td>5'0"</td><td>16'11"</td><td>37 cu ft, reachable in flight</td><td>$9,414</td></tr><tr><td>Embraer Phenom 100<span class="cls">Very Light Jet</span></td><td>4'11"</td><td>5'1"</td><td>11'0"</td><td>70 cu ft</td><td>$12,649</td></tr><tr><td>Cessna Citation Mustang<span class="cls">Very Light Jet</span></td><td>4'6"</td><td>4'7"</td><td>9'10"</td><td>60 cu ft</td><td>$12,766</td></tr><tr><td>Hawker 400XP<span class="cls">Light Jet</span></td><td>4'9"</td><td>4'11"</td><td>15'6"</td><td>46 cu ft, reachable in flight</td><td>$11,425</td></tr><tr><td>Cessna Citation CJ2<span class="cls">Light Jet</span></td><td>4'9"</td><td>4'10"</td><td>13'7"</td><td>65 cu ft</td><td>$11,852</td></tr><tr><td>Learjet 31A<span class="cls">Light Jet</span></td><td>4'4"</td><td>4'11"</td><td>17'1"</td><td>66 cu ft</td><td>$11,852</td></tr><tr><td>Cessna Citation CJ3<span class="cls">Light Jet</span></td><td>4'9"</td><td>4'10"</td><td>15'8"</td><td>65 cu ft, reachable in flight</td><td>$13,196</td></tr><tr><td>Cessna Citation CJ4<span class="cls">Light Jet</span></td><td>4'9"</td><td>4'10"</td><td>17'4"</td><td>77 cu ft, reachable in flight</td><td>$14,608</td></tr><tr><td>Learjet 40XR<span class="cls">Light Jet</span></td><td>4'11"</td><td>5'1"</td><td>19'9"</td><td>65 cu ft, reachable in flight</td><td>$14,878</td></tr><tr><td>Cessna Citation M2<span class="cls">Light Jet</span></td><td>4'9"</td><td>4'10"</td><td>11'0"</td><td>46 cu ft</td><td>$15,094</td></tr><tr><td>Cessna Citation V<span class="cls">Light Jet</span></td><td>4'9"</td><td>4'10"</td><td>17'4"</td><td>70 cu ft, reachable in flight</td><td>$16,229</td></tr><tr><td>Learjet 45<span class="cls">Light Jet</span></td><td>4'11"</td><td>5'1"</td><td>19'9"</td><td>65 cu ft, reachable in flight</td><td>$17,748</td></tr><tr><td>Hawker 900XP<span class="cls">Midsize Jet</span></td><td>5'9"</td><td>6'0"</td><td>21'4"</td><td>49 cu ft, reachable in flight</td><td>$20,549</td></tr><tr><td>Cessna Citation Sovereign<span class="cls">Midsize Jet</span></td><td>5'8"</td><td>5'6"</td><td>25'3"</td><td>135 cu ft, reachable in flight</td><td>$21,092</td></tr><tr><td>Learjet 60<span class="cls">Midsize Jet</span></td><td>5'8"</td><td>5'11"</td><td>17'8"</td><td>59 cu ft, reachable in flight</td><td>$25,582</td></tr></tbody>
+  </table></div>
+  <p class="note" style="margin-top:10px;font-style:normal">Manufacturer cabin figures, rounded. Prices include your first-flight credit, same as your quote. Where an aircraft type was priced more than once, the lowest is shown here.</p>
+  <h2>Turboprops</h2><div class="card"><p class="eyebrow">Biggest turboprop</p><h3>Beechcraft King Air 350</h3><p class="meta"><b>$9,961</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 8</p><div class="chips"><span class="chip go">Two pilots</span><span class="chip">Bags reachable in flight</span><span class="chip">Private enclosed lav</span></div><p>The biggest turboprop on the list, with a club seating layout and plenty of room for three plus your bags. It&#x27;s the value pick for a short hop like this one, and the ride is smooth and quiet for its class.</p><a href="https://en.wikipedia.org/wiki/Beechcraft_Super_King_Air" target="_blank">Learn more and see photos</a></div><div class="card"><div class="photos"><figure><img src="https://gmozingo-bit.github.io/valleyjet-portal/img/q-261213-kdvt-klgb-aircraft/pc-12-2-cabin-1.jpg" alt="Pilatus PC-12 cabin" loading="lazy"><figcaption>Cabin</figcaption></figure></div><p class="eyebrow">Lowest price</p><h3>Pilatus PC-12</h3><p class="meta"><b>$9,414</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 6</p><div class="chips"><span class="chip go">Big cargo door</span><span class="chip">Flat floor</span><span class="chip">Bags reachable in flight</span></div><p>A favorite for short regional trips. The cabin is roomy for a single-engine turboprop, with big windows and a large rear door that makes loading bags easy.</p><a href="https://en.wikipedia.org/wiki/Pilatus_PC-12" target="_blank">Learn more and see photos</a></div><h2>Very Light Jets</h2><div class="card"><div class="photos"><figure><img src="https://gmozingo-bit.github.io/valleyjet-portal/img/q-261213-kdvt-klgb-aircraft/phenom-100-3-exterior-1.jpg" alt="Embraer Phenom 100 exterior" loading="lazy"><figcaption>Exterior</figcaption></figure></div><p class="eyebrow">Your requested class</p><h3>Embraer Phenom 100</h3><p class="meta"><b>$12,649</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 4</p><div class="chips"><span class="chip go">Modern cabin</span><span class="chip">Curtained lav</span></div><p>The very light jet you asked about, and one of the most modern in its class. A seated cabin with big windows, right-sized for three, and quicker than the turboprops.</p><a href="https://en.wikipedia.org/wiki/Embraer_Phenom_100" target="_blank">Learn more and see photos</a></div><div class="card"><h3>Cessna Citation Mustang</h3><p class="meta"><b>$12,766</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 4</p><div class="chips"><span class="chip">Curtained lav</span></div><p>Cessna&#x27;s very light jet, efficient and quick on a short trip like this one. A seated cabin with club seating for your group of three.</p><a href="https://en.wikipedia.org/wiki/Cessna_Citation_Mustang" target="_blank">Learn more and see photos</a></div><h2>Light Jets</h2><div class="card"><p class="eyebrow">Lowest light jet</p><h3>Hawker 400XP</h3><p class="meta"><b>$11,425</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 7</p><div class="chips"><span class="chip go">Best value jet</span><span class="chip">Flat floor</span><span class="chip">Bags reachable in flight</span><span class="chip">Private enclosed lav</span></div><p>The lowest-priced jet on the list. A step up in size from the very light jets, with a club seating layout and good bag space for your group.</p><a href="https://en.wikipedia.org/wiki/Hawker_400" target="_blank">Learn more and see photos</a></div><div class="card"><div class="photos"><figure><img src="https://gmozingo-bit.github.io/valleyjet-portal/img/q-261213-kdvt-klgb-aircraft/citation-cj2-6-exterior-1.jpg" alt="Cessna Citation CJ2 exterior" loading="lazy"><figcaption>Exterior</figcaption></figure></div><h3>Cessna Citation CJ2</h3><p class="meta"><b>$11,852</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 6</p><div class="chips"><span class="chip">Curtained lav</span></div><p>A proven light jet with a comfortable club layout and room for your bags. A nice step up from the very light jets for about the same price.</p><a href="https://en.wikipedia.org/wiki/Cessna_CitationJet/M2" target="_blank">Learn more and see photos</a></div><div class="card"><div class="photos"><figure><img src="https://gmozingo-bit.github.io/valleyjet-portal/img/q-261213-kdvt-klgb-aircraft/learjet-31-7-exterior-1.jpg" alt="Learjet 31A exterior" loading="lazy"><figcaption>Exterior</figcaption></figure></div><h3>Learjet 31A</h3><p class="meta"><b>$11,852</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 6</p><div class="chips"><span class="chip go">Fast climber</span><span class="chip">Curtained lav</span></div><p>The sports car of the light jets. It climbs fast and gets you there quickly, with a seated cabin that&#x27;s comfortable for three.</p><a href="https://en.wikipedia.org/wiki/Learjet_31" target="_blank">Learn more and see photos</a></div><div class="card"><div class="photos"><figure><img src="https://gmozingo-bit.github.io/valleyjet-portal/img/q-261213-kdvt-klgb-aircraft/citation-cj3-8-cabin-1.jpg" alt="Cessna Citation CJ3 cabin" loading="lazy"><figcaption>Cabin</figcaption></figure></div><h3>Cessna Citation CJ3</h3><p class="meta"><b>$13,196</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 6</p><div class="chips"><span class="chip go">Popular pick</span><span class="chip">Bags reachable in flight</span><span class="chip">Private enclosed lav</span></div><p>One of the most popular light jets flying. A roomy club cabin with a work table, plenty of space for three, and good bag room.</p><a href="https://en.wikipedia.org/wiki/Cessna_CitationJet/M2" target="_blank">Learn more and see photos</a></div><div class="card"><div class="photos"><figure><img src="https://gmozingo-bit.github.io/valleyjet-portal/img/q-261213-kdvt-klgb-aircraft/citation-cj4-9-exterior-1.jpg" alt="Cessna Citation CJ4 exterior" loading="lazy"><figcaption>Exterior</figcaption></figure></div><h3>Cessna Citation CJ4</h3><p class="meta"><b>$14,608</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 7</p><div class="chips"><span class="chip go">Newest light jet</span><span class="chip">Bags reachable in flight</span><span class="chip">Private enclosed lav</span></div><p>The newest and largest of the CJ family, with a longer cabin and the most bag space of the Citations here. A great upgrade for a little more.</p><a href="https://en.wikipedia.org/wiki/Cessna_CitationJet/M2" target="_blank">Learn more and see photos</a></div><div class="card"><h3>Learjet 40XR</h3><p class="meta"><b>$14,878</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 8</p><div class="chips"><span class="chip">Flat floor</span><span class="chip">Bags reachable in flight</span><span class="chip">Private enclosed lav</span></div><p>Fast and smooth, with a flat floor and a comfortable seated cabin. This one is set for a late afternoon departure.</p><a href="https://en.wikipedia.org/wiki/Learjet_45" target="_blank">Learn more and see photos</a></div><div class="card"><div class="photos"><figure><img src="https://gmozingo-bit.github.io/valleyjet-portal/img/q-261213-kdvt-klgb-aircraft/citation-m2-11-exterior-1.jpg" alt="Cessna Citation M2 exterior" loading="lazy"><figcaption>Exterior</figcaption></figure></div><h3>Cessna Citation M2</h3><p class="meta"><b>$15,094</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 5</p><div class="chips"><span class="chip">Curtained lav</span></div><p>A modern, quiet light jet with an up-to-date cabin. Comfortable club seating for three and quick on a trip this length.</p><a href="https://en.wikipedia.org/wiki/Cessna_CitationJet/M2" target="_blank">Learn more and see photos</a></div><div class="card"><h3>Cessna Citation V</h3><p class="meta"><b>$16,229</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 7</p><div class="chips"><span class="chip">Bags reachable in flight</span><span class="chip">Private enclosed lav</span></div><p>A longer light jet cabin with club seating and generous bag room. A comfortable, steady ride for the group.</p><a href="https://en.wikipedia.org/wiki/Cessna_Citation_V" target="_blank">Learn more and see photos</a></div><div class="card"><div class="photos"><figure><img src="https://gmozingo-bit.github.io/valleyjet-portal/img/q-261213-kdvt-klgb-aircraft/learjet-45-13-cabin-1.jpg" alt="Learjet 45 cabin" loading="lazy"><figcaption>Cabin</figcaption></figure></div><h3>Learjet 45</h3><p class="meta"><b>$17,748</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 8</p><div class="chips"><span class="chip go">Flat floor</span><span class="chip">Flat floor</span><span class="chip">Bags reachable in flight</span><span class="chip">Private enclosed lav</span></div><p>A larger Learjet with a flat floor and an enclosed lavatory. Fast, smooth, and a nice upgrade in cabin feel from the smaller light jets.</p><a href="https://en.wikipedia.org/wiki/Learjet_45" target="_blank">Learn more and see photos</a></div><h2>Midsize Jets</h2><div class="card"><div class="photos"><figure><img src="https://gmozingo-bit.github.io/valleyjet-portal/img/q-261213-kdvt-klgb-aircraft/hawker-900-14-cabin-1.jpg" alt="Hawker 900XP cabin" loading="lazy"><figcaption>Cabin</figcaption></figure></div><p class="eyebrow">Most room</p><h3>Hawker 900XP</h3><p class="meta"><b>$20,549</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 8</p><div class="chips"><span class="chip go">Widest cabin</span><span class="chip">Bags reachable in flight</span><span class="chip">Private enclosed lav</span></div><p>The roomiest cabin on the list. The Hawker is wide and tall for a midsize, so it feels like a small lounge, with lots of room for bags.</p><a href="https://en.wikipedia.org/wiki/Hawker_800" target="_blank">Learn more and see photos</a></div><div class="card"><h3>Cessna Citation Sovereign</h3><p class="meta"><b>$21,092</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 8</p><div class="chips"><span class="chip go">Big bag space</span><span class="chip">Bags reachable in flight</span><span class="chip">Private enclosed lav</span></div><p>A long midsize cabin with the most bag space on the list. Plenty of room for three to spread out.</p><a href="https://en.wikipedia.org/wiki/Cessna_Citation_Sovereign" target="_blank">Learn more and see photos</a></div><div class="card"><div class="photos"><figure><img src="https://gmozingo-bit.github.io/valleyjet-portal/img/q-261213-kdvt-klgb-aircraft/learjet-60-16-cabin-1.jpg" alt="Learjet 60 cabin" loading="lazy"><figcaption>Cabin</figcaption></figure></div><h3>Learjet 60</h3><p class="meta"><b>$25,582</b> &nbsp;·&nbsp; Sun Dec 13 &nbsp;·&nbsp; typically seats 7</p><div class="chips"><span class="chip">Bags reachable in flight</span><span class="chip">Private enclosed lav</span></div><p>The fastest midsize on the list, with a taller cabin than the smaller Learjets and a comfortable club layout.</p><a href="https://en.wikipedia.org/wiki/Learjet_60" target="_blank">Learn more and see photos</a></div>
+  <div class="card"><h3>About Wi-Fi</h3><p style="margin:0">Wi-Fi varies from jet to jet, even within the same model, so I don't want to promise it on a type. Once you narrow it to one or two, I'll confirm whether that specific aircraft has it.</p></div>
+  <div class="take"><p class="eyebrow" style="color:#FF533D">My take</p><p><b>If you want the very light jet you asked about,</b> the Phenom 100 is the most modern pick in that class.</p><p><b>If you'd like the best value,</b> the turboprops are the lowest price, and the Hawker 400XP is the lowest-priced jet.</p><p><b>If you want room to get up and walk around,</b> step up to the Hawker 900XP.</p></div>
+  <p class="note">The aircraft you fly will be the exact one pictured or one that's very similar in the fleet.</p>
+</div>
+<div class="cta">
+  <p>With the trip 2 days out, these aircraft can get booked up quickly, so once one stands out, let me know and I'll get it held for you.</p>
+  <p style="font-size:15px;margin:0 0 18px">Tell me which one or two catch your eye and I'll confirm Wi-Fi and the bag fit.</p>
+  <a class="btn" href="mailto:gmozingo@valleyjet.com?subject=Phoenix%20to%20Long Beach%20aircraft">Email Garrett</a>
+</div>
+<div class="sign">
+  <p>Happy to walk through it by phone too. Just give me a call anytime.</p><br>
+  <p>Best regards,</p>
+  <p style="font-size:15px;font-weight:bold">Garrett Mozingo</p>
+  <p style="font-size:13px;color:#3d4f6e">Owner &amp; Founder, ValleyJet</p>
+  <p style="font-size:13px;color:#3d4f6e">480.658.6129 &nbsp;|&nbsp; <a href="mailto:gmozingo@valleyjet.com" style="color:#FF533D;text-decoration:none">gmozingo@valleyjet.com</a></p>
+</div>
+<div class="foot">
+  <a href="https://valleyjet.com" target="_blank"><img src="https://valleyjet.com/wp-content/uploads/2026/02/Wordmark-White-01.png" alt="ValleyJet"></a>
+  <p>VALLEYJET.COM &middot; 480.658.6129 &middot; Scottsdale, AZ 85251</p>
+</div>
+</div></div>
+</body>
+</html>
